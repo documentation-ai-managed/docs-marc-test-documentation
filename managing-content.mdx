@@ -1,0 +1,123 @@
+---
+title: Managing Your Documentation
+description: Learn how to create, edit, organize, and maintain your project documentation effectively.
+---
+
+## Creating New Pages
+
+You create new documentation pages directly in your repository using standard Markdown or MDX files. Start by adding a file with the `.mdx` extension in your `docs/` directory. Each page requires YAML frontmatter at the top for metadata.
+
+<Steps>
+  <Step title="Prepare Frontmatter" icon="edit-3">
+    Add the required YAML block at the top of your file. No blank lines inside the frontmatter to avoid parsing errors.
+
+````mdx
+---
+title: Your Page Title
+description: Brief page description.
+---
+````
+  </Step>
+  <Step title="Write Content" icon="file-text">
+    Use H2 headings for sections and incorporate components like `<Callout>` for notes.
+
+    ```mdx
+    ## Overview
+
+    Welcome to your page.
+    ```
+  </Step>
+  <Step title="Commit and Push" icon="git-commit">
+    Commit your changes and push to the default branch. The site rebuilds automatically.
+
+    ```bash
+    git add docs/your-page.mdx
+    git commit -m "Add your page"
+    git push origin main
+    ```
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Always test your MDX locally with a tool like `mdx-js` to catch syntax errors before pushing.
+</Callout>
+
+## Organizing Content
+
+Organize your documentation using folders for hierarchy and tags for discoverability. Folders create natural navigation paths, while tags enable cross-referencing.
+
+<Tabs>
+  <Tab title="Folders" icon="folder">
+    Create subdirectories under `docs/` to build a logical structure.
+
+    ```
+    docs/
+    ├── guides/
+    │   ├── installation.mdx
+    │   └── configuration.mdx
+    └── api/
+        └── endpoints.mdx
+    ```
+
+    This generates automatic sidebar navigation.
+  </Tab>
+  <Tab title="Tags" icon="tag">
+    Add tags in frontmatter for filtering and search.
+
+````mdx
+---
+title: API Reference
+tags: ["api", "reference"]
+---
+````
+
+    Common tags include `guide`, `api`, `tutorial`.
+  </Tab>
+</Tabs>
+
+| Organization Method | Use Case | Example |
+|---------------------|----------|---------|
+| Folders | Hierarchical navigation | `docs/guides/installation.mdx` |
+| Tags | Search and filtering | `tags: ["api", "advanced"]` |
+
+## Version History and Collaboration
+
+Track changes with Git version history. Every commit creates a snapshot, allowing you to revert or compare versions.
+
+<Columns cols={2}>
+  <Card title="View History" icon="git-branch" href="#">
+    Access commit logs via your Git provider. Use `git log` locally.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#">
+    Invite team members with read/write access. Use pull requests for reviews.
+  </Card>
+  <Card title="Revert Changes" icon="undo" href="#">
+    Roll back with `git revert <commit-hash>`.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Collaboration Workflow" default-open="false">
+  Set up branch protection rules on your repository.
+
+  <CodeGroup tabs="GitHub,GitLab">
+    ```yaml
+    # GitHub branch protection
+    required_status_checks: ["build"]
+    required_pull_request_reviews: true
+    ```
+    ```yaml
+    # GitLab merge request rules
+    rules:
+      - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+        when: manual
+    ```
+  </CodeGroup>
+</Expandable>
+
+<Callout kind="success">
+  Regularly prune old branches and archive outdated docs to keep your repo clean.
+</Callout>
+
+## Best Practices
+
+Maintain consistency by enforcing a style guide. Use tools like Prettier for MDX formatting and linting. Preview changes with `npm run dev` if your setup supports it. This ensures your Marc test Documentation stays professional and easy to navigate.

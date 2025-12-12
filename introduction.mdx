@@ -1,0 +1,110 @@
+---
+title: Welcome to Marc Test Documentation
+description: An overview of the Marc Test Documentation platform, your default space for organizing and managing project documentation.
+---
+
+## Overview
+
+Marc Test Documentation provides a powerful platform for you to organize, manage, and publish your project's documentation. You create structured spaces with MDX-powered pages, rich components, and seamless navigation. This default space serves as your central hub, supporting version control, search, and collaboration features out of the box.
+
+<Callout kind="info">
+  Start by exploring the sidebar navigation to find guides, APIs, and changelogs tailored to your project needs.
+</Callout>
+
+## Key Features and Benefits
+
+Marc Test Documentation offers tools that streamline your documentation workflow. Benefit from intuitive editing, interactive components, and responsive design across devices.
+
+<Columns cols={3}>
+  <Card title="Rich MDX Components" icon="code" href="/docs/components">
+    Embed interactive elements like tabs, steps, and code groups directly in your pages for engaging user experiences.
+  </Card>
+  <Card title="Seamless Organization" icon="folder" href="/docs/spaces">
+    Structure your content into spaces, pages, and sections with drag-and-drop reorganization.
+  </Card>
+  <Card title="Advanced Search" icon="search" href="/docs/search">
+    Quickly locate topics with full-text search, filters, and highlighted results.
+  </Card>
+</Columns>
+
+## Quick Start Steps
+
+Follow these steps to begin using Marc Test Documentation effectively.
+
+<Steps>
+  <Step title="Create Your First Page" icon="file-plus">
+    Navigate to the sidebar, select "New Page," and start editing with MDX syntax.
+  </Step>
+  <Step title="Add Components" icon="puzzle">
+    Insert components like `<Callout>` or `<Tabs>` to enhance readability.
+
+    ```jsx
+    <Callout kind="tip">
+      Use components sparingly for maximum impact.
+    </Callout>
+    ```
+  </Step>
+  <Step title="Publish and Share" icon="share-2">
+    Save changes and generate a shareable link or embed code for your team.
+  </Step>
+</Steps>
+
+## Platform-Specific Navigation
+
+Access and navigate documentation across different platforms.
+
+<Tabs>
+  <Tab title="Desktop" icon="monitor">
+    Use the left sidebar for sections and top search bar for quick queries. Keyboard shortcuts like `<kbd>Ctrl</kbd>+<kbd>K</kbd>` open global search.
+  </Tab>
+  <Tab title="Mobile" icon="smartphone">
+    Tap the hamburger menu to expand navigation. Swipe gestures reveal previous pages.
+  </Tab>
+  <Tab title="Search Tips" icon="search">
+    Enter keywords like "API endpoints" to filter results. Use quotes for exact matches: `"error handling"`.
+  </Tab>
+</Tabs>
+
+## Example: Embedding Code Snippets
+
+Enhance your docs with multi-language code examples.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch documentation data
+  const response = await fetch('https://api.example.com/docs');
+  const docs = await response.json();
+  console.log(docs.sections);
+  ```
+  ```python
+  # Fetch documentation data
+  import requests
+  response = requests.get('https://api.example.com/docs')
+  docs = response.json()
+  print(docs['sections'])
+  ```
+</CodeGroup>
+
+## Advanced Navigation
+
+<Expandable title="Frequently Asked Questions" default-open="false">
+  ### How do I customize themes?
+  Edit your space settings to apply brand colors like `#3B82F6`.
+
+  ### Can I version pages?
+  Yes, enable versioning in space settings for rollback capabilities.
+
+  ### What about integrations?
+  Connect with GitHub for automatic syncs.
+</Expandable>
+
+```mermaid
+graph TD
+    A[Home] --> B[Sidebar Sections]
+    B --> C[Search]
+    B --> D[Quick Links]
+    C --> E[Results]
+    D --> F[Key Pages]
+```
+
+This setup ensures you efficiently manage and consume documentation. Explore further sections to dive deeper into specific features.

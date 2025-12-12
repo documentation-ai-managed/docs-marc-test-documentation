@@ -1,0 +1,117 @@
+---
+title: Configuration Options
+description: Customize your documentation space with settings for branding, permissions, and workflows.
+---
+
+## Overview
+
+Configure your Marc test Documentation space to match your brand, control user access, and manage data workflows. Access these settings from the admin dashboard at `/admin/settings`. You apply changes instantly without downtime.
+
+<Columns cols={3}>
+  <Card title="Branding" icon="palette" href="#branding">
+    Customize colors, logos, and themes.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permissions">
+    Manage user roles and access levels.
+  </Card>
+  <Card title="Import/Export" icon="upload" href="#import-export">
+    Backup and migrate your content.
+  </Card>
+</Columns>
+
+## Branding and Themes
+
+Tailor the visual identity of your documentation site.
+
+### Primary Brand Color
+
+Set your main accent color, such as `#3B82F6` for blue themes. Update it in the branding panel.
+
+<Callout kind="tip">
+  Test color changes in preview mode before publishing.
+</Callout>
+
+### Custom Themes
+
+Switch between light, dark, or custom themes via JSON configuration.
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "theme": {
+      "primaryColor": "#3B82F6",
+      "logoUrl": "https://your-domain.com/logo.svg",
+      "darkMode": true
+    }
+  }
+  ```
+  ```yaml
+  theme:
+    primaryColor: "#3B82F6"
+    logoUrl: https://your-domain.com/logo.svg
+    darkMode: true
+  ```
+</CodeGroup>
+
+## User Permissions and Access Control
+
+Define who can view, edit, or administer your docs.
+
+### Role-Based Access
+
+Assign roles like Viewer, Editor, or Admin.
+
+| Role     | View | Edit | Delete | Admin |
+|----------|------|------|--------|-------|
+| Viewer   | ✅   | ❌   | ❌     | ❌    |
+| Editor   | ✅   | ✅   | ❌     | ❌    |
+| Admin    | ✅   | ✅   | ✅     | ✅    |
+
+<Tabs>
+  <Tab title="UI Configuration" icon="settings">
+    Navigate to **Users > Roles** and toggle permissions.
+  </Tab>
+  <Tab title="API Configuration" icon="api">
+    Use the permissions endpoint.
+
+    <Request show-lines="true">
+      ```javascript
+      await fetch('/api/permissions/users/123', {
+        method: 'PATCH',
+        headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+        body: JSON.stringify({ role: 'editor' })
+      });
+      ```
+    </Request>
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Permissions" default-open="false">
+  Enable granular controls for specific pages using path-based rules, like `/private/*` for admins only.
+</Expandable>
+
+## Import/Export Settings
+
+Backup your content or migrate between spaces.
+
+<Steps>
+  <Step title="Export Content" icon="download">
+    Go to **Settings > Export** and select format.
+
+    ```bash
+    curl -X POST https://api.marctest.com/export \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -d '{"format": "mdx"}'
+    ```
+  </Step>
+  <Step title="Import Content" icon="upload">
+    Upload ZIP or MDX files via the import panel.
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Check the audit log for import status.
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  Exports include all pages, assets, and configs. Use `{YOUR_TOKEN}` securely.
+</Callout>

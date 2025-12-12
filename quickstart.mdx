@@ -1,0 +1,139 @@
+---
+title: Quickstart Guide
+description: Get up and running with your documentation space in minutes, from account setup to creating your first page.
+---
+
+## Overview
+
+Get started with Marc test Documentation in just a few minutes. Follow these steps to create your account, set up your documentation space, and publish your first page. This guide uses simple commands and interfaces you already know.
+
+<Callout kind="tip">
+  You need a GitHub account to get started. Sign up at [github.com](https://github.com) if you don't have one.
+</Callout>
+
+## Step-by-Step Setup
+
+Use these sequential steps to launch your documentation space.
+
+<Steps>
+  <Step title="Create Your Account" icon="user-plus">
+
+    Visit the Marc test Documentation signup page and enter your details.
+
+    ```bash
+    # No CLI needed for signup - use the web interface
+    curl -X POST https://api.marctest.com/auth/signup \
+      -H "Content-Type: application/json" \
+      -d '{"email": "your-email@example.com", "password": "secure-password"}'
+    ```
+
+    Verify your email to activate the account.
+
+  </Step>
+
+  <Step title="Set Up Your Documentation Space" icon="settings">
+
+    Create a new space from the dashboard.
+
+    <Tabs>
+      <Tab title="Web UI" icon="globe">
+        Click **New Space** > Enter space name > Select template.
+      </Tab>
+      <Tab title="CLI" icon="terminal">
+        ```bash
+        npx marctest-docs create-space my-docs-space --template=starter
+        ```
+      </Tab>
+    </Tabs>
+
+    Configure your brand color by editing the space settings:
+
+    ```yaml
+    # space-config.yaml
+    theme:
+      primaryColor: "#3B82F6"
+    ```
+
+  </Step>
+
+  <Step title="Add Your First Document" icon="file-plus">
+
+    Create `quickstart.mdx` in your space repository.
+
+    <CodeGroup tabs="MDX,YAML">
+      ```mdx
+      ---
+      title: My First Page
+      description: Hello world!
+      ---
+
+      ## Hello World
+
+      Welcome to Marc test Documentation.
+      ```
+
+      ```yaml
+      # frontmatter example
+      title: My First Page
+      description: Hello world!
+      ```
+    </CodeGroup>
+
+    Commit and push to publish:
+
+    ```bash
+    git add quickstart.mdx
+    git commit -m "Add first document"
+    git push origin main
+    ```
+
+  </Step>
+</Steps>
+
+## Next Steps
+
+Explore these resources to build out your documentation.
+
+<Columns cols={3}>
+  <Card title="Customize Themes" icon="palette" href="/docs/themes">
+    Adjust colors and layouts with your brand color `{`#3B82F6`}`.
+  </Card>
+
+  <Card title="API Reference" icon="api" href="/docs/api">
+    Integrate programmatically with REST endpoints.
+  </Card>
+
+  <Card title="Advanced Features" icon="sparkles" href="/docs/advanced">
+    Add components, diagrams, and interactive elements.
+  </Card>
+</Columns>
+
+## Common Setup Issues
+
+<ExpandableGroup>
+  <Expandable title="Troubleshooting Authentication" default-open="false">
+
+    If login fails, clear your browser cache or reset your password.
+
+    | Issue                  | Solution                          |
+    |------------------------|-----------------------------------|
+    | Invalid credentials    | Use `{`YOUR_EMAIL`}` and `{`YOUR_PASSWORD`}` |
+    | Two-factor required    | Enable 2FA in GitHub settings     |
+    | Rate limited           | Wait 5 minutes and retry          |
+
+  </Expandable>
+
+  <Expandable title="CLI Not Found">
+
+    Install the CLI globally:
+
+    ```bash
+    npm install -g @marctest/docs-cli
+    ```
+
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  Congratulations! Your documentation space is live. Share the URL with your team.
+</Callout>
